@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Access</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            position: relative;
+            width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(-30deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+        
+        .form-container {
+            position: relative;
+            width: 100%;
+            transition: all 0.6s ease-in-out;
+        }
+        
+        .form-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: titleFadeIn 1s ease-out 0.3s both;
+        }
+        
+        @keyframes titleFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+            animation: inputSlideIn 0.5s ease-out 0.4s both;
+        }
+        
+        @keyframes inputSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .input-group:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .input-group:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            background: #f5f5f5;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .input-field:focus {
+            background: #e8f0fe;
+            box-shadow: 0 0 0 2px rgba(100, 120, 240, 0.3);
+        }
+        
+        .input-label {
+            position: absolute;
+            left: 20px;
+            top: 15px;
+            color: #777;
+            font-size: 16px;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+        
+        .input-field:focus + .input-label,
+        .input-field:valid + .input-label {
+            top: -10px;
+            left: 15px;
+            font-size: 12px;
+            background: white;
+            padding: 0 5px;
+            color: #667eea;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(100, 120, 240, 0.4);
+            animation: btnFadeIn 0.8s ease-out 0.7s both;
+        }
+        
+        @keyframes btnFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(100, 120, 240, 0.6);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .toggle-form {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #666;
+            animation: textFadeIn 1s ease-out 0.8s both;
+        }
+        
+        @keyframes textFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: #667eea;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0 5px;
+        }
+        
+        .toggle-btn:hover {
+            text-decoration: underline;
+        }
+        
+        .signup-form {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transform: rotateY(180deg);
+            padding: 40px;
+        }
+        
+        .container.active .login-form {
+            opacity: 0;
+            pointer-events: none;
+            transform: rotateY(180deg);
+        }
+        
+        .container.active .signup-form {
+            opacity: 1;
+            pointer-events: all;
+            transform: rotateY(0);
+        }
+        
+        .forgot-password {
+            display: block;
+            text-align: right;
+            font-size: 13px;
+            color: #667eea;
+            text-decoration: none;
+            margin-top: -15px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .social-login {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .social-text {
+            display: block;
+            color: #666;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .social-text::before,
+        .social-text::after {
+            content: '';
+            position: absolute;
+            height: 1px;
+            width: 30%;
+            background: #ddd;
+            top: 50%;
+        }
+        
+        .social-text::before {
+            left: 0;
+        }
+        
+        .social-text::after {
+            right: 0;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="form-container">
+            <form class="login-form">
+                <h2 class="form-title">Welcome Back</h2>
+                <div class="input-group">
+                    <input type="text" class="input-field" id="login-email" required>
+                    <label for="login-email" class="input-label">Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" class="input-field" id="login-password" required>
+                    <label for="login-password" class="input-label">Password</label>
+                </div>
+                <a href="#" class="forgot-password">Forgot password?</a>
+                <button type="submit" class="submit-btn">Login</button>
+                <div class="toggle-form">
+                    Don't have an account? <button type="button" class="toggle-btn" onclick="toggleForm()">Sign up</button>
+                </div>
+                <div class="social-login">
+                    <span class="social-text">Or login with</span>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </form>
+            
+            <form class="signup-form">
+                <h2 class="form-title">Create Account</h2>
+                <div class="input-group">
+                    <input type="text" class="input-field" id="signup-name" required>
+                    <label for="signup-name" class="input-label">Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" class="input-field" id="signup-email" required>
+                    <label for="signup-email" class="input-label">Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" class="input-field" id="signup-password" required>
+                    <label for="signup-password" class="input-label">Password</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" class="input-field" id="signup-confirm" required>
+                    <label for="signup-confirm" class="input-label">Confirm Password</label>
+                </div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+                <div class="toggle-form">
+                    Already have an account? <button type="button" class="toggle-btn" onclick="toggleForm()">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleForm() {
+            const container = document.getElementById('container');
+            container.classList.toggle('active');
+        }
+    </script>
+    
+    <!-- Font Awesome for social icons (would normally be a CDN link) -->
+    <script>
+        // This is just for demonstration - in a real project you'd use the actual Font Awesome CDN
+        document.querySelectorAll('.social-icon').forEach(icon => {
+            const platform = icon.querySelector('i').className.split('-')[2];
+            icon.innerHTML = platform.charAt(0).toUpperCase();
+        });
+    </script>
+</body>
+</html>
